@@ -53,6 +53,11 @@ def by_thread(db: Session, thread: str) -> Req | None:
     return db.scalar(select(Req).where(Req.thread == thread))
 
 
+def ref(req: Req) -> str:
+    """The booking reference the customer and Sam both see."""
+    return f"ADB-{1000 + req.id}"
+
+
 def who(req: Req) -> str:
     return req.name or "A customer"
 

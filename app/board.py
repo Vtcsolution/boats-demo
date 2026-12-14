@@ -2,7 +2,9 @@
 
 import json
 from collections import Counter
-from datetime import datetime, time, timezone
+import csv
+import io
+from datetime import datetime, time, timedelta, timezone
 
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
@@ -18,7 +20,7 @@ def message(m: Message) -> dict:
 def card(db: Session, r: Req, full: bool = False) -> dict:
     b = boats.find(db, r.boat, only_on=False) if r.boat else None
     last = db.scalar(select(Message).where(Message.thread == r.thread, Message.kind == "text").order_by(Message.id.desc()).limit(1))
-    out = {"id": r.id, "sample": r.sample, "source": r.source, "lang": r.lang, "name": r.name, "phone": r.phone, "people": r.people, "day": r.day, "day_words": desk.day_words(r.day) if r.day else "",
+    out = {"id": r.id, "ref": crm.ref(r), "sample": r.sample, "source": r.source, "lang": r.lang, "name": r.name, "phone": r.phone, "people": r.people, "day": r.day, "day_words": desk.day_words(r.day) if r.day else "",
            "start": r.start, "hours": r.hours, "trip": r.trip, "food": r.food, "food_words": boats.food_words(r.food, r.people), "boat": r.boat, "boat_name": b["name"] if b else "",
            "boat_code": b["code"] if b else "", "boat_photo": boats.card(b)["photo"] if b else "", "boat_guests": b["guests"] if b else 0, "area": r.area, "notes": r.notes,
            "price": r.price, "deposit": r.deposit, "price_note": r.price_note, "stage": r.stage, "stage_name": STAGE_NAME[r.stage], "ready": r.ready, "missing": crm.missing(r),
@@ -50,11 +52,32 @@ def dashboard(db: Session) -> dict:
         if b:
             top.append({"name": b["name"], "code": b["code"], "count": n, "photo": boats.card(b)["photo"]})
     todo = [r for r in rows if r.stage == "new" and r.ready and r.boat]
+    today = boats.now().date()
+    days = [today - timedelta(days=i) for i in range(6, -1, -1)]
+    per_day = Counter(aware(r.created_at).astimezone(boats.ZONE).date() for r in rows)
+    coming = sorted((r for r in rows if r.stage in ("confirmed", "deposit_paid") and r.day >= today.isoformat()), key=lambda r: (r.day, r.start))[:6]
+    names = {r.id: r for r in rows}
+    feed = [{"id": e.req_id, "name": crm.who(names[e.req_id]), "text": e.text, "at": iso(e.created_at)}
+            for e in db.scalars(select(Event).order_by(Event.created_at.desc()).limit(10)) if e.req_id in names]
     return {"numbers": {"today": sum(1 for r in rows if aware(r.created_at) >= start), "confirmed": count["confirmed"] + count["deposit_paid"], "waiting": count["waiting"], "lost": count["lost"],
                         "value": sum(r.price for r in rows if r.stage in ("confirmed", "deposit_paid", "done")), "deposits_due": sum(r.deposit for r in rows if r.stage == "confirmed"),
                         "all": len(rows), "to_check": len(todo)},
             "stages": [{"key": k, "name": n, "count": count[k]} for k, n in STAGES], "boats": top,
-            "todo": [card(db, r) for r in sorted(todo, key=lambda r: r.day or "9")[:6]], "ai": ai.on()}
+            "todo": [card(db, r) for r in sorted(todo, key=lambda r: r.day or "9")[:6]], "ai": ai.on(),
+            "week": [{"day": d.strftime("%a"), "date": f"{d.day} {d.strftime('%b')}", "count": per_day[d]} for d in days],
+            "coming": [card(db, r) for r in coming], "feed": feed}
+
+
+def export(db: Session) -> str:
+    """Every request as a spreadsheet file."""
+    out = io.StringIO()
+    w = csv.writer(out)
+    w.writerow(["Reference", "Status", "Name", "Phone", "People", "Date", "Start", "Hours", "Boat", "Trip", "Food", "Estimated price (AED)", "Deposit (AED)", "Source", "Sample", "Created"])
+    for r in db.scalars(select(Req).order_by(Req.id)):
+        c = card(db, r)
+        w.writerow([c["ref"], c["stage_name"], r.name, r.phone, r.people or "", r.day, r.start, f"{r.hours:g}" if r.hours else "", c["boat_name"], r.trip, r.food, r.price or "", r.deposit or "",
+                    r.source, "yes" if r.sample else "", iso(r.created_at)[:16].replace("T", " ")])
+    return out.getvalue()
 
 
 def chats(db: Session) -> list[dict]:

@@ -9,6 +9,7 @@ const ICON = {
 const PAGES = [["dashboard", "Dashboard"], ["requests", "Requests"], ["pipeline", "Pipeline"], ["chats", "Chats"], ["followups", "Follow-ups"], ["boats", "Boats"], ["settings", "Settings"]];
 const DRAW = { dashboard, requests, pipeline, chats, followups, boats, settings };
 const STAGE_CHIP = { new: "cold", waiting: "warm", confirmed: "gold", deposit_paid: "good", done: "", lost: "bad" };
+const STAGE_NAMES = { new: "New", waiting: "Waiting for owner", confirmed: "Confirmed", deposit_paid: "Deposit paid", done: "Done", lost: "Lost" };
 const TRIP = { party: "Party", family: "Family", fishing: "Fishing", sunset: "Sunset", other: "Other" };
 const main = $("#main");
 let page = "dashboard";
@@ -46,7 +47,7 @@ function buttons(x) {
 function reqCard(x) {
   return `<article class="req">
     <div class="req-top">${x.boat_photo ? `<img src="${esc(x.boat_photo)}" alt="">` : ""}<div class="who"><b>${esc(x.name || "No name yet")}</b>
-      <span class="muted small">${esc(x.phone || "No phone yet")} · ${esc(x.source)} · ${esc(ago(x.at))}</span>
+      <span class="muted small">${esc(x.ref)} · ${esc(x.source)} · ${esc(ago(x.at))}</span>
       <div class="row" style="margin-top:6px;gap:5px">${stageChip(x)}${sampleChip(x.sample)}${x.lang === "ar" ? '<span class="chip">Arabic</span>' : ""}</div></div></div>
     <dl>${field("People", x.people ? String(x.people) : "")}${field("Date", x.day_words)}${field("Start time", x.start)}${field("Hours", hours(x.hours))}
       ${field("Boat", x.boat_name)}${field("Trip type", TRIP[x.trip] || "")}${field("Food", x.food)}${field("Phone", x.phone)}</dl>
@@ -79,7 +80,7 @@ async function openReq(id) {
 }
 function showReq(x) {
   const opt = (v, t, cur) => `<option value="${esc(v)}" ${v === cur ? "selected" : ""}>${esc(t)}</option>`;
-  const box = drawer(`<h2>${esc(x.name || "No name yet")}</h2><p class="muted">${esc(x.phone || "No phone yet")} · ${esc(x.source)} · ${stageChip(x)} ${sampleChip(x.sample)}</p>
+  const box = drawer(`<p class="muted small" style="letter-spacing:.08em">${esc(x.ref)}</p><h2>${esc(x.name || "No name yet")}</h2><p class="muted">${esc(x.phone || "No phone yet")} · ${esc(x.source)} · ${stageChip(x)} ${sampleChip(x.sample)}</p>
     <div class="stack" style="margin-top:14px">
     <div id="d-card">${reqCard(x)}</div>
     ${x.missing.length ? `<p class="say">The AI still has to ask: ${esc(x.missing.join(", "))}.</p>` : ""}
@@ -94,7 +95,7 @@ function showReq(x) {
       <button class="btn primary">Save</button></form></details>
     <div class="card"><h3>Chat with the customer</h3><div class="thread" id="d-thread" style="margin-top:10px">${x.messages.map(bubble).join("") || '<p class="muted small">No messages. This request came from the enquiry form.</p>'}</div>
       <form id="d-say" class="row" style="margin-top:10px"><input name="text" placeholder="Write to the customer yourself" maxlength="800" style="flex:1;margin:0" dir="auto"><button class="btn">Send</button></form></div>
-    <div class="card"><h3>More</h3><div class="row" style="margin-top:10px">
+    <div class="card"><h3>More</h3><label style="margin-top:10px">Move to another step (no message is sent)<select id="d-stage">${Object.entries(STAGE_NAMES).map(([k, t]) => `<option value="${k}" ${k === x.stage ? "selected" : ""}>${t}</option>`).join("")}</select></label><div class="row" style="margin-top:10px">
       ${x.stage === "new" && x.followups < 2 ? `<button class="btn small" data-act="followup" data-id="${x.id}">Send follow-up ${x.followups + 1} now</button>` : ""}
       ${x.stage !== "lost" ? `<button class="btn small" data-act="lost" data-id="${x.id}">Mark as lost</button>` : `<button class="btn small" data-act="new" data-id="${x.id}">Reopen</button>`}
       ${x.stage === "deposit_paid" ? "" : `<button class="btn small" data-act="done" data-id="${x.id}">Mark as done</button>`}</div></div>
@@ -103,6 +104,7 @@ function showReq(x) {
   wire(box, again);
   $$("[data-open]", box).forEach((b) => b.remove());
   const t = $("#d-thread"); t.scrollTop = t.scrollHeight;
+  $("#d-stage").addEventListener("change", async (ev) => { try { await api(`/api/requests/${x.id}/stage`, { stage: ev.target.value }); toast("Moved. No message was sent."); again(await api(`/api/requests/${x.id}`)); } catch (e) { toast(e.message); } });
   $("#d-edit").addEventListener("submit", (ev) => {
     ev.preventDefault();
     const f = Object.fromEntries(new FormData(ev.target));
@@ -116,27 +118,37 @@ function showReq(x) {
 }
 
 // ------------------------------------------------------------------ dashboard
+const TILE = { inbox: "M4 6h16v12H4zM4 7l8 6 8-6", check: "M5 12l5 5 9-10", clock: "M12 7v5l3 2M12 21a9 9 0 1 1 0-18 9 9 0 0 1 0 18z", coin: "M12 3v18M16 7H10a2.5 2.5 0 0 0 0 5h4a2.5 2.5 0 0 1 0 5H8",
+  phone: "M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A15 15 0 0 1 4 5a1 1 0 0 1 1-1z", x: "M6 6l12 12M18 6L6 18" };
+const kpi = (icon, value, label, cls = "") => `<div class="kpi ${cls}"><span class="kpi-ic"><svg viewBox="0 0 24 24"><path d="${TILE[icon]}"/></svg></span><div><b>${value}</b><span>${esc(label)}</span></div></div>`;
 async function dashboard(el) {
   const d = await api("/api/dashboard");
-  const n = d.numbers, top = Math.max(1, ...d.boats.map((b) => b.count));
-  const tile = (v, label, cls = "") => `<div class="tile ${cls}"><b>${v}</b><span>${esc(label)}</span></div>`;
+  const n = d.numbers, top = Math.max(1, ...d.boats.map((b) => b.count)), peak = Math.max(1, ...d.week.map((w) => w.count));
+  const hour = new Date().getHours(), hello = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
   const guide = localStorage.getItem("boats_guide") === "off" ? "" : `<div class="card guide" id="guide"><div class="row"><h2>Start here: see it work in 2 minutes</h2><span class="grow"></span><button class="btn small" id="guide-x">Hide</button></div>
-    <ol><li><b>Be a customer.</b> Open <a href="/chat" target="_blank">the chat</a> on your phone and ask: "Is it available? How much?"</li>
+    <ol><li><b>Be a customer.</b> Open <a href="/chat" target="_blank">the chat</a> on your phone and ask: "Is it available? How much?" Or fill the Reserve form on the website.</li>
     <li><b>Watch the bell.</b> The AI asks your questions (people, date, time, hours, trip, food). The request lands here and the bell rings.</li>
     <li><b>Press a button.</b> After you check with the boat owner, press "Confirmed with owner" or "Not available". The AI sends the customer the right message.</li>
     <li><b>Deposit.</b> Press "Deposit received" and the AI confirms the booking. If the customer goes quiet, the AI follows up by itself.</li></ol></div>`;
-  el.innerHTML = head("Dashboard", "Your boat requests today, and what the AI is doing for you.", '<a class="btn small" href="/" target="_blank">Open the website demo</a>') + guide
+  el.innerHTML = head(`${hello}, Sam`, "Your boat requests today, and what the AI is doing for you.", '<a class="btn small" href="/chat" target="_blank">Chat as a customer</a><a class="btn small primary" href="/" target="_blank">Open the website</a>') + guide
     + (d.ai ? "" : '<p class="say bad" style="margin:14px 0">The AI key is not set on the server yet, so the chat cannot answer.</p>')
-    + `<div class="grid tiles" style="margin-top:14px">${tile(num(n.today), "Requests today", "red")}${tile(num(n.waiting), "Waiting for owner")}${tile(num(n.confirmed), "Confirmed")}${tile(num(n.lost), "Lost")}
-      ${tile(money(n.value), "Booking value (confirmed, paid, done)", "red")}${tile(money(n.deposits_due), "Deposits to collect")}${tile(num(n.to_check), "To check with the owner")}${tile(num(n.all), "All requests")}</div>
-    <div class="grid cols-2" style="margin-top:14px">
+    + `<div class="kpis">${kpi("inbox", num(n.today), "Requests today", "gold")}${kpi("phone", num(n.to_check), "To check with the owner", n.to_check ? "alert" : "")}${kpi("check", num(n.confirmed), "Confirmed bookings", "green")}${kpi("coin", money(n.value), "Booking value")}
+      ${kpi("clock", num(n.waiting), "Waiting for owner")}${kpi("coin", money(n.deposits_due), "Deposits to collect")}${kpi("x", num(n.lost), "Lost")}${kpi("inbox", num(n.all), "All requests")}</div>
+    <div class="grid cols-2" style="margin-top:16px">
+      <div class="card"><h2>New requests, last 7 days</h2><p class="muted small">How many customers asked each day.</p>
+        <div class="week" role="img" aria-label="Requests per day, last 7 days">${d.week.map((w) => `<div title="${esc(w.date)}: ${w.count} requests"><b>${w.count}</b><i style="height:${Math.max(3, (w.count / peak) * 100)}%"></i><span>${esc(w.day)}</span></div>`).join("")}</div></div>
+      <div class="card"><h2>Pipeline now</h2><p class="muted small" style="margin-bottom:12px">Requests in each step.</p>
+        <div class="funnel">${d.stages.map((s) => `<div><b>${s.count}</b><span>${esc(s.name)}</span></div>`).join("")}</div>
+        <p style="margin-top:12px"><button class="btn small" id="to-pipe">Open the pipeline</button></p></div>
+      <div class="card"><h2>Upcoming trips</h2><p class="muted small">Confirmed boats, the next ones first.</p><div class="list">${d.coming.map((x) => `<div class="clickable" data-open="${x.id}">${x.boat_photo ? `<img class="mini" src="${esc(x.boat_photo)}" alt="">` : ""}
+        <div class="who"><b>${esc(x.day_words)}${x.start ? ` · ${esc(x.start)}` : ""}</b><span class="muted small">${esc(x.name)} · ${esc(x.boat_name)} · ${x.people} people</span></div>${stageChip(x)}</div>`).join("") || '<p class="muted" style="padding-top:10px">No confirmed trips yet.</p>'}</div></div>
+      <div class="card"><h2>Latest activity</h2><p class="muted small">What happened, newest first.</p><div class="history" style="margin-top:8px">${d.feed.map((f) => `<div class="clickable" data-open="${f.id}"><time>${esc(ago(f.at))} · ${esc(f.name)}</time>${esc(f.text)}</div>`).join("") || '<p class="muted">Nothing yet.</p>'}</div></div>
       <div class="card"><h2>Most asked boats</h2><p class="muted small" style="margin-bottom:12px">Which boats customers ask for most.</p>
         <div class="bars" role="img" aria-label="Most asked boats">${d.boats.map((b) => `<div class="bar-row" style="grid-template-columns:150px 1fr 30px" title="${esc(b.name)}: ${b.count} requests"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(b.name)}</span>
           <div class="track"><div class="fill" style="width:${(b.count / top) * 100}%"></div></div><span class="val">${b.count}</span></div>`).join("") || '<p class="muted">No requests yet.</p>'}</div></div>
-      <div class="card"><h2>Pipeline now</h2><p class="muted small" style="margin-bottom:12px">Requests in each step.</p>
-        <div class="funnel">${d.stages.map((s) => `<div><b>${s.count}</b><span>${esc(s.name)}</span></div>`).join("")}</div>
-        <p style="margin-top:12px"><button class="btn small" id="to-pipe">Open the pipeline</button></p></div></div>
-    <h2 style="margin:22px 0 10px">Check these with the boat owner</h2>
+      <div class="card"><h2>How a booking moves</h2><ol class="steps"><li><b>New:</b> the AI collected the details.</li><li><b>Waiting for owner:</b> you asked the boat owner.</li><li><b>Confirmed:</b> the boat is free, the AI asked for the 50% deposit.</li>
+        <li><b>Deposit paid:</b> the booking is secured.</li><li><b>Done</b> or <b>Lost.</b></li></ol></div></div>
+    <h2 style="margin:24px 0 10px">Check these with the boat owner</h2>
     <div class="reqs">${d.todo.map(reqCard).join("") || '<p class="muted">Nothing is waiting for you.</p>'}</div>`;
   if ($("#guide-x")) $("#guide-x").addEventListener("click", () => { localStorage.setItem("boats_guide", "off"); $("#guide").remove(); });
   $("#to-pipe").addEventListener("click", () => go("pipeline"));
@@ -144,29 +156,56 @@ async function dashboard(el) {
 }
 
 // ------------------------------------------------------------------ requests inbox
-let reqTab = "open";
+let reqTab = "open", reqView = localStorage.getItem("boats_view") || "cards", reqFind = "";
 async function requests(el) {
   const d = await api("/api/requests");
   const tabs = [["open", "To do", (x) => ["new", "waiting", "confirmed"].includes(x.stage)], ["paid", "Deposit paid", (x) => x.stage === "deposit_paid"], ["closed", "Done and lost", (x) => ["done", "lost"].includes(x.stage)], ["all", "All", () => true]];
-  const rows = d.requests.filter(tabs.find((t) => t[0] === reqTab)[2]);
-  el.innerHTML = head("Requests", "One card per customer. The AI fills it in from the chat. You check with the owner and press a button: the AI sends the message.")
-    + `<div class="tabs" style="margin-bottom:14px">${tabs.map(([k, t, f]) => `<button data-tab="${k}" class="${k === reqTab ? "on" : ""}">${t} (${d.requests.filter(f).length})</button>`).join("")}</div>
-    <div class="reqs">${rows.map(reqCard).join("") || '<p class="muted">Nothing here.</p>'}</div>`;
+  el.innerHTML = head("Requests", "One card per customer. The AI fills it in from the chat or the website form. You check with the owner and press a button: the AI sends the message.",
+    '<a class="btn small" href="/api/requests.csv" download>Export to Excel</a>')
+    + `<div class="toolbar"><div class="tabs">${tabs.map(([k, t, f]) => `<button data-tab="${k}" class="${k === reqTab ? "on" : ""}">${t} <span>${d.requests.filter(f).length}</span></button>`).join("")}</div><span class="grow"></span>
+      <input id="req-find" type="search" placeholder="Search name, phone, boat, reference" value="${esc(reqFind)}">
+      <div class="seg"><button data-view="cards" class="${reqView === "cards" ? "on" : ""}">Cards</button><button data-view="table" class="${reqView === "table" ? "on" : ""}">Table</button></div></div><div id="req-list"></div>`;
+  const list = () => {
+    const q = reqFind.trim().toLowerCase();
+    const rows = d.requests.filter(tabs.find((t) => t[0] === reqTab)[2]).filter((x) => !q || [x.name, x.phone, x.boat_name, x.ref, x.day_words].join(" ").toLowerCase().includes(q));
+    $("#req-list").innerHTML = !rows.length ? '<div class="empty">Nothing here.</div>' : reqView === "cards" ? `<div class="reqs">${rows.map(reqCard).join("")}</div>`
+      : `<div class="table-wrap"><table class="rows"><tr><th>Ref</th><th>Customer</th><th>Trip date</th><th>Boat</th><th class="num">People</th><th class="num">Price</th><th class="num">Deposit</th><th>Status</th><th></th></tr>${rows.map((x) => `<tr class="clickable" data-open="${x.id}">
+        <td class="muted">${esc(x.ref)}</td><td><b>${esc(x.name || "No name yet")}</b><br><span class="muted small">${esc(x.phone || "No phone yet")}</span></td><td>${esc(x.day_words || "—")}<br><span class="muted small">${esc([x.start, hours(x.hours)].filter(Boolean).join(" · "))}</span></td>
+        <td>${esc(x.boat_name || "Not chosen")}</td><td class="num">${x.people || "—"}</td><td class="num"><b>${x.price ? money(x.price) : "—"}</b></td><td class="num">${x.deposit ? money(x.deposit) : "—"}</td><td>${stageChip(x)} ${sampleChip(x.sample)}</td><td><span class="btn small">Open</span></td></tr>`).join("")}</table></div>`;
+    wire($("#req-list"));
+  };
   $$("[data-tab]", el).forEach((b) => b.addEventListener("click", () => { reqTab = b.dataset.tab; requests(el); }));
-  wire(el);
+  $$("[data-view]", el).forEach((b) => b.addEventListener("click", () => { reqView = b.dataset.view; localStorage.setItem("boats_view", reqView); $$("[data-view]", el).forEach((x) => x.classList.toggle("on", x === b)); list(); }));
+  $("#req-find").addEventListener("input", (ev) => { reqFind = ev.target.value; list(); });
+  list();
 }
 
-// ------------------------------------------------------------------ pipeline
+// ------------------------------------------------------------------ pipeline: drag a card to another step
 async function pipeline(el) {
   const d = await api("/api/requests");
-  el.innerHTML = head("Pipeline", "Every request from first message to finished trip. Press a card to open it.")
+  el.innerHTML = head("Pipeline", "Every request from first message to finished trip. Drag a card to another step, or press it to open. Dragging sends no message: the buttons do that.")
     + `<div class="board">${d.stages.map((s) => {
-      const mine = d.requests.filter((x) => x.stage === s.key);
-      return `<div class="col"><h3><span>${esc(s.name)}</span><span>${mine.length}</span></h3>${mine.map((x) => `<button class="lead" data-open="${x.id}"><b>${esc(x.name || "No name yet")}</b>
+      const mine = d.requests.filter((x) => x.stage === s.key), sum = mine.reduce((t, x) => t + x.price, 0);
+      return `<div class="col" data-stage="${s.key}"><h3><span>${esc(s.name)}</span><span class="count">${mine.length}</span></h3><p class="col-sum">${sum ? money(sum) : "&nbsp;"}</p>${mine.map((x) => `<button class="lead" draggable="true" data-open="${x.id}" data-drag="${x.id}"><b>${esc(x.name || "No name yet")}</b>
         <span>${esc(x.boat_name || "Boat not chosen")}</span><span>${esc(x.day_words || "No date yet")}${x.people ? ` · ${x.people} people` : ""}</span>
-        <div class="row">${x.price ? `<span class="chip gold">${money(x.price)}</span>` : ""}${sampleChip(x.sample)}</div></button>`).join("")}</div>`;
+        <div class="row">${x.price ? `<span class="chip gold">${money(x.price)}</span>` : ""}${sampleChip(x.sample)}<span class="grow"></span><span class="muted small">${esc(x.ref)}</span></div></button>`).join("")}</div>`;
     }).join("")}</div>`;
   wire(el);
+  let dragged = null;
+  $$("[data-drag]", el).forEach((c) => {
+    c.addEventListener("dragstart", (ev) => { dragged = c.dataset.drag; c.classList.add("dragging"); ev.dataTransfer.effectAllowed = "move"; });
+    c.addEventListener("dragend", () => { c.classList.remove("dragging"); $$(".col", el).forEach((x) => x.classList.remove("over")); });
+  });
+  $$(".col", el).forEach((col) => {
+    col.addEventListener("dragover", (ev) => { ev.preventDefault(); col.classList.add("over"); });
+    col.addEventListener("dragleave", () => col.classList.remove("over"));
+    col.addEventListener("drop", async (ev) => {
+      ev.preventDefault();
+      if (!dragged) return;
+      try { await api(`/api/requests/${dragged}/stage`, { stage: col.dataset.stage }); toast("Moved. No message was sent to the customer."); } catch (e) { toast(e.message); }
+      dragged = null; pipeline(el);
+    });
+  });
 }
 
 // ------------------------------------------------------------------ chats
@@ -292,7 +331,7 @@ async function start() {
   if (!state.me.in) { showLogin(); return; }
   $("#login").hidden = true; $("#app").hidden = false;
   $("#nav").innerHTML = PAGES.map(([k, t]) => `<button data-page="${k}"><svg viewBox="0 0 24 24"><path d="${ICON[k]}"/></svg>${t}</button>`).join("")
-    + `<a class="ext" href="/" target="_blank"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="${ICON.site}"/></svg>Website demo</a>`;
+    + `<div class="me"><span>S</span><div><b>Sam</b><small>Owner · Abu Dhabi Boats</small></div></div><a class="ext" href="/" target="_blank"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="${ICON.site}"/></svg>Website demo</a>`;
   $$("#nav button").forEach((b) => b.addEventListener("click", () => go(b.dataset.page)));
   go(new URLSearchParams(location.search).get("page") || "dashboard");
   pollBell();

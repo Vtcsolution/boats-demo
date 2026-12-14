@@ -47,7 +47,7 @@ def _page(title: str, path: str, body: str, hero: bool = False) -> str:
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=1">
+<link rel="stylesheet" href="/assets/site.css?v=2">
 </head>
 <body class="{'has-hero' if hero else ''}">
 <div class="demo-strip">Demo copy made for Abu Dhabi Boats Rental. Sample bookings only. <a href="/crm">Open Sam's CRM</a></div>
@@ -71,33 +71,58 @@ def _page(title: str, path: str, body: str, hero: bool = False) -> str:
 <button id="chat-open" class="chat-open" aria-label="Chat with us">{WA}<i id="chat-dot" hidden></i></button>
 <section id="chat-box" class="chat-box" hidden aria-label="Chat">
   <div class="chat-top"><img src="/assets/img/logo.png" alt=""><div><b>Abu Dhabi Boats Rental</b><span>Maya, AI assistant · replies in seconds</span></div><a href="/chat" class="chat-full" title="Open the full chat">Full screen</a><button id="chat-x" aria-label="Close">×</button></div>
+  <div id="chat-status" class="chat-status" hidden></div>
   <div id="chat-msgs" class="chat-msgs"></div>
   <div id="chat-quick" class="chat-quick"></div>
   <form id="chat-form" class="chat-send"><input id="chat-in" placeholder="Type a message" autocomplete="off" maxlength="800" dir="auto"><button aria-label="Send"><svg viewBox="0 0 24 24"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg></button></form>
 </section>
 
 <div id="enq" class="modal" hidden>
-  <form id="enq-form" class="modal-card">
+  <div class="book" role="dialog" aria-modal="true" aria-labelledby="book-title">
     <button type="button" class="modal-x" data-close aria-label="Close">×</button>
-    <p class="eyebrow">Reserve</p><h2>Send an <em>enquiry</em></h2>
-    <p class="muted">Tell us the date. Our team checks availability with the boat owner and confirms shortly.</p>
-    <div class="fields">
-      <label>Name<input name="name" required maxlength="80" autocomplete="name"></label>
-      <label>Phone / WhatsApp<input name="phone" required maxlength="30" inputmode="tel" autocomplete="tel" placeholder="+971 5x xxx xxxx"></label>
-      <label>Date<input name="date" type="date" required></label>
-      <label>Start time<input name="start" type="time"></label>
-      <label>People<input name="people" type="number" min="1" max="500" required></label>
-      <label>Hours<input name="hours" type="number" min="1" max="48" step="0.5"></label>
-      <label class="full">Boat<select name="boat" id="enq-boat"><option value="">Help me choose</option></select></label>
-      <label class="full">Trip<select name="trip"><option value="">Choose</option><option value="party">Party</option><option value="family">Family</option><option value="fishing">Fishing</option><option value="sunset">Sunset</option><option value="other">Other</option></select></label>
-      <label class="full">Message<textarea name="notes" rows="2" maxlength="500"></textarea></label>
-    </div>
-    <p id="enq-say" class="say" hidden></p>
-    <button class="pill gold wide">Send enquiry</button>
-    <p class="tiny">By clicking ‘Book,’ you agree to our <a href="/terms">Terms &amp; Conditions</a>. Demo: nothing is sent to the real website.</p>
-  </form>
+    <aside class="book-side">
+      <img src="/assets/img/logo.png" alt="" class="book-logo">
+      <p class="eyebrow">Reserve</p><h2 id="book-title">Your day <em>at sea</em></h2>
+      <div id="book-boat" class="book-boat"><img id="book-pic" src="/assets/img/hero-main.jpg" alt=""><div><b id="book-name">We help you choose</b><span id="book-rate">Tell us your group and we suggest the right boat.</span></div></div>
+      <div class="book-est"><div><span>Estimated price</span><b id="est-total">—</b></div><div><span>Deposit (50%)</span><b id="est-dep">—</b></div><p id="est-note">Choose a boat, people and hours to see the estimate.</p></div>
+      <ol class="book-next"><li>We check availability with the boat owner.</li><li>We confirm to you on WhatsApp.</li><li>A 50% deposit secures your date.</li></ol>
+    </aside>
+    <form id="enq-form" class="book-main" novalidate>
+      <div class="book-steps"><span class="on" data-dot="1"><i>1</i>Your trip</span><span data-dot="2"><i>2</i>Your details</span><span data-dot="3"><i>3</i>Done</span></div>
+      <section data-step="1">
+        <div class="fields">
+          <label>Date<input name="date" type="date" required></label>
+          <label>Start time<input name="start" type="time" value="16:00"></label>
+          <label>Guests<span class="stepper"><button type="button" data-step-btn="people" data-by="-1" aria-label="Fewer guests">−</button><input name="people" type="number" min="1" max="500" value="10" required inputmode="numeric"><button type="button" data-step-btn="people" data-by="1" aria-label="More guests">+</button></span></label>
+          <label>Hours<span class="stepper"><button type="button" data-step-btn="hours" data-by="-1" aria-label="Fewer hours">−</button><input name="hours" type="number" min="1" max="48" value="3" required inputmode="numeric"><button type="button" data-step-btn="hours" data-by="1" aria-label="More hours">+</button></span></label>
+          <label class="full">Boat<select name="boat" id="enq-boat"><option value="">Help me choose</option></select></label>
+          <div class="full"><span class="flabel">Occasion</span><div class="chips" data-chips="trip"><button type="button" data-v="party">Party</button><button type="button" data-v="family">Family</button><button type="button" data-v="fishing">Fishing</button><button type="button" data-v="sunset">Sunset</button><button type="button" data-v="other">Other</button></div></div>
+          <div class="full"><span class="flabel">Food on board</span><div class="chips" data-chips="food"><button type="button" data-v="No food">No food</button><button type="button" data-v="Live BBQ">Live BBQ</button><button type="button" data-v="Buffet">Buffet</button><button type="button" data-v="Menu">Menu</button></div></div>
+        </div>
+        <p class="say" data-say="1" hidden></p>
+        <button type="button" class="pill gold wide" id="book-next">Continue</button>
+      </section>
+      <section data-step="2" hidden>
+        <div class="fields">
+          <label class="full">Full name<input name="name" required maxlength="80" autocomplete="name"></label>
+          <label class="full">Phone / WhatsApp<input name="phone" required maxlength="30" inputmode="tel" autocomplete="tel" placeholder="+971 5x xxx xxxx"></label>
+          <label class="full">Anything we should know? <textarea name="notes" rows="3" maxlength="500" placeholder="Birthday, route, special requests"></textarea></label>
+        </div>
+        <p class="say" data-say="2" hidden></p>
+        <div class="book-row"><button type="button" class="pill line" id="book-back">Back</button><button class="pill gold" id="book-send">Send enquiry</button></div>
+        <p class="tiny">By clicking ‘Book,’ you agree to our <a href="/terms">Terms &amp; Conditions</a>. Demo: nothing is sent to the real website.</p>
+      </section>
+      <section data-step="3" hidden class="book-done">
+        <svg class="tick" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24"/><path d="M15 27l8 8 15-16"/></svg>
+        <h3>Enquiry received</h3><p>Your reference is <b id="done-ref"></b></p>
+        <p class="muted" id="done-sum"></p>
+        <p class="muted">Our team is checking availability with the boat owner and will confirm shortly. You can follow it in the chat.</p>
+        <button type="button" class="pill gold wide" id="done-chat">Open the chat</button>
+      </section>
+    </form>
+  </div>
 </div>
-<script type="module" src="/assets/site.js?v=1"></script>
+<script type="module" src="/assets/site.js?v=2"></script>
 </body>
 </html>"""
 
@@ -128,7 +153,7 @@ def _terms_block() -> str:
 def home(db) -> str:  # noqa: ANN001
     cards = "".join(f'<a class="exp" href="/services"><span class="no">{i:02d}</span><h3>{e(t)}</h3><p>{e(d)}</p><span class="more">Explore →</span></a>' for i, (t, d, _) in enumerate(EXPERIENCES, 1))
     std = "".join(f'<div class="std"><span class="no">· {i:02d}</span><h3>{e(t)}</h3><p>{e(d)}</p></div>' for i, (t, d) in enumerate(STANDARD, 1))
-    body = f"""<section class="hero"><img src="/assets/img/hero-main.jpg" alt="" fetchpriority="high">
+    body = f"""<section class="hero slides"><img class="on" src="/assets/img/hero-main.jpg" alt="" fetchpriority="high"><img data-src="/assets/img/luxx-004-0.jpg" alt=""><img data-src="/assets/img/luxx-001-0.jpg" alt=""><img data-src="/assets/img/luxx-marine-105-0.jpg" alt=""><img data-src="/assets/img/luxx-006-0.jpg" alt="">
   <div class="hero-in"><p class="eyebrow lined">Abu Dhabi · Private Yachting</p><h1>Where Luxury Becomes <em>Personal</em></h1>
     <p>Our team is here to help you choose the perfect yacht for your occasion, group size and celebration.</p>
     <div class="hero-btns"><button class="pill gold" data-chat>Chat With Us</button><button class="pill line" data-enquire>Send An Enquiry</button></div></div></section>
@@ -225,6 +250,7 @@ def terms(db) -> str:  # noqa: ANN001
 def chat_page(db) -> str:  # noqa: ANN001
     body = """<section class="wa-page"><div class="wa-phone" id="chat-page">
   <div class="chat-top"><a href="/" class="wa-back" aria-label="Back">←</a><img src="/assets/img/logo.png" alt=""><div><b>Abu Dhabi Boats Rental</b><span>Maya, AI assistant · online</span></div></div>
+  <div id="page-status" class="chat-status" hidden></div>
   <div id="page-msgs" class="chat-msgs"></div><div id="page-quick" class="chat-quick"></div>
   <form id="page-form" class="chat-send"><input id="page-in" placeholder="Type a message" autocomplete="off" maxlength="800" dir="auto"><button aria-label="Send"><svg viewBox="0 0 24 24"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg></button></form>
 </div><p class="wa-note">This is how the AI answers your customers on WhatsApp. Ask it anything: "Is it available?", "How much?", or write in Arabic.<br>Every chat lands in <a href="/crm">Sam's CRM</a> as a request.</p></section>"""

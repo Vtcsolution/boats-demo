@@ -7,7 +7,7 @@ from datetime import date
 from pathlib import Path
 
 from fastapi import Depends, FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTextResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from sqlalchemy import select, update
@@ -132,7 +132,9 @@ def chat_read(id: str, after: int = 0) -> dict:  # noqa: A002
     thread = _thread(id)
     with session() as db:
         rows = db.scalars(select(Message).where(Message.thread == thread, Message.id > after).order_by(Message.id).limit(200))
-        return {"messages": [board.message(m) for m in rows]}
+        req = crm.by_thread(db, thread)
+        status = {"ref": crm.ref(req), "stage": req.stage, "stage_name": STAGE_NAME[req.stage]} if req and req.ready else None
+        return {"messages": [board.message(m) for m in rows], "status": status}
 
 
 @app.post("/site/chat")
@@ -147,7 +149,21 @@ def chat_say(body: Said, request: Request) -> dict:
 @app.get("/site/boats")
 def site_boats() -> dict:
     with session() as db:
-        return {"boats": [{"slug": b["slug"], "name": b["name"], "code": b["code"], "guests": b["guests"]} for b in boats.fleet(db)]}
+        return {"boats": [boats.card(b) for b in boats.fleet(db)]}
+
+
+@app.get("/site/quote")
+def site_quote(boat: str = "", people: int = 0, hours: float = 0, area: str = "", food: str = "") -> dict:
+    """The live estimate on the booking form: the same sums the AI and the CRM use."""
+    with session() as db:
+        b = boats.find(db, boat[:40]) if boat else None
+        if b is None:
+            return {"ok": False, "say": "Choose a boat to see the estimate, or let our team suggest one."}
+        q = boats.quote(b, max(0, min(people, 500)), max(0.0, min(hours, 48.0)), area if area in ("corniche", "islands") else "")
+        out = {"ok": q["ok"], "boat": b["name"], "say": q.get("say", ""), "note": q.get("note", ""), "food": boats.food_words(food[:40], people)}
+        if q["ok"]:
+            out |= {"total": q["total"], "deposit": q["deposit"], "words": q["words"]}
+        return out
 
 
 class Enquiry(BaseModel):
@@ -160,6 +176,8 @@ class Enquiry(BaseModel):
     hours: float = Field(default=0, ge=0, le=48)
     boat: str = Field(default="", max_length=40)
     trip: str = Field(default="", max_length=20)
+    food: str = Field(default="", max_length=60)
+    area: str = Field(default="", max_length=12)
     notes: str = Field(default="", max_length=500)
 
 
@@ -182,6 +200,7 @@ def enquiry(body: Enquiry, request: Request) -> dict:
         req.name, req.phone, req.day, req.people = body.name.strip(), body.phone.strip(), day.isoformat(), body.people
         req.start, req.hours, req.boat = body.start, body.hours or req.hours, (b["slug"] if b else req.boat)
         req.trip, req.notes = (body.trip if body.trip in boats.TRIPS else req.trip), body.notes.strip() or req.notes
+        req.food, req.area = body.food.strip() or req.food, (body.area if body.area in ("corniche", "islands") else req.area)
         crm.price(db, req)
         req.ready = True
         if req.stage in ("lost", "done"):
@@ -191,8 +210,8 @@ def enquiry(body: Enquiry, request: Request) -> dict:
         first = req.name.split()[0]
         price = f" For {b['name']} the estimate is {boats.aed(req.price)}, and a 50% deposit of {boats.aed(req.deposit)} confirms the booking." if b and req.price else ""
         crm.say(db, thread, "customer", f"Enquiry: {req.people} people on {desk.day_words(req.day)}" + (f", {b['name']}" if b else "") + (f". {req.notes}" if req.notes else ""))
-        m = crm.say(db, thread, "ai", f"Thank you, {first}. We have your enquiry for {desk.day_words(req.day)}.{price} {CHECK}")
-        return {"ok": True, "message": board.message(m)}
+        m = crm.say(db, thread, "ai", f"Thank you, {first}. We have your enquiry for {desk.day_words(req.day)} (reference {crm.ref(req)}).{price} {CHECK}")
+        return {"ok": True, "ref": crm.ref(req), "price": req.price, "deposit": req.deposit, "message": board.message(m)}
 
 
 # ------------------------------------------------------------------ login
@@ -288,6 +307,28 @@ def request_action(rid: int, body: Action) -> dict:
         except ValueError as exc:
             raise HTTPException(400, str(exc)) from exc
         return board.card(db, req, full=True)
+
+
+class Stage(BaseModel):
+    stage: str = Field(max_length=14)
+
+
+@app.post("/api/requests/{rid}/stage", dependencies=[api])
+def request_stage(rid: int, body: Stage) -> dict:
+    """A card dragged to another column of the pipeline. No message is sent: the three buttons do that."""
+    if body.stage not in STAGE_NAME:
+        raise HTTPException(400, "No such step.")
+    with session() as db:
+        req = _req(db, rid)
+        if crm.move(db, req, body.stage, "moved by Sam") and body.stage == "confirmed":
+            req.confirmed_at, req.reminders = crm.utcnow(), 0
+        return board.card(db, req)
+
+
+@app.get("/api/requests.csv", dependencies=[api])
+def requests_csv() -> Response:
+    with session() as db:
+        return Response("\ufeff" + board.export(db), media_type="text/csv; charset=utf-8", headers={"Content-Disposition": 'attachment; filename="boat-requests.csv"'})
 
 
 class Edit(BaseModel):

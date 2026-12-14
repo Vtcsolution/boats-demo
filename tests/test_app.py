@@ -398,3 +398,30 @@ def test_sam_can_write_himself_and_edit_a_request(user):
     assert x["price"] == 4400 and x["deposit"] == 2200
     assert user.post(f"/api/requests/{rid}/edit", json={"boat": "nothing"}).status_code == 400
     assert user.post("/api/requests/99999/action", json={"action": "confirmed"}).status_code == 404
+
+
+def test_the_website_form_is_tied_to_the_crm(user):
+    # the live estimate on the form uses the same sums
+    q = user.get("/site/quote", params={"boat": "luxx-014", "people": 12, "hours": 3, "food": "Live BBQ"}).json()
+    assert (q["ok"], q["total"], q["deposit"]) == (True, 2700, 1350) and "AED 1,440 to AED 1,800" in q["food"]
+    assert user.get("/site/quote", params={"boat": "luxx-006", "people": 20, "hours": 10}).json()["ok"] is False
+    assert user.get("/site/quote").json()["ok"] is False
+    r = user.post("/site/enquiry", json={"id": "customer0007", "name": "Noor Site", "phone": "+971501234567", "date": day(4), "start": "16:00", "people": 12, "hours": 3, "boat": "luxx-014", "trip": "sunset", "food": "Live BBQ"}).json()
+    assert r["ref"].startswith("ADB-") and (r["price"], r["deposit"]) == (2700, 1350)
+    x = next(x for x in user.get("/api/requests").json()["requests"] if x["name"] == "Noor Site")
+    assert x["ref"] == r["ref"] and x["food"] == "Live BBQ" and x["trip"] == "sunset"
+    # the customer sees the status of the request in the website chat, and it follows Sam's buttons
+    assert user.get("/site/chat", params={"id": "customer0007"}).json()["status"] == {"ref": r["ref"], "stage": "new", "stage_name": "New"}
+    user.post(f"/api/requests/{x['id']}/action", json={"action": "confirmed"})
+    assert user.get("/site/chat", params={"id": "customer0007"}).json()["status"]["stage"] == "confirmed"
+    # a card dragged in the pipeline moves without a message
+    before = len(user.get(f"/api/requests/{x['id']}").json()["messages"])
+    assert user.post(f"/api/requests/{x['id']}/stage", json={"stage": "done"}).json()["stage"] == "done"
+    assert len(user.get(f"/api/requests/{x['id']}").json()["messages"]) == before
+    assert user.post(f"/api/requests/{x['id']}/stage", json={"stage": "nowhere"}).status_code == 400
+    sheet = user.get("/api/requests.csv")
+    assert sheet.status_code == 200 and "Noor Site" in sheet.text and r["ref"] in sheet.text and "Reference,Status,Name" in sheet.text
+    d = user.get("/api/dashboard").json()
+    assert len(d["week"]) == 7 and d["week"][-1]["count"] >= 1 and d["feed"] and d["coming"]
+    user.post("/api/logout", json={})
+    assert user.get("/api/requests.csv").status_code == 401 and user.post(f"/api/requests/{x['id']}/stage", json={"stage": "new"}).status_code == 401
