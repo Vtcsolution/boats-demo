@@ -134,7 +134,7 @@ async function dashboard(el) {
     + (d.ai ? "" : '<p class="say bad" style="margin:14px 0">The AI key is not set on the server yet, so the chat cannot answer.</p>')
     + `<div class="kpis">${kpi("inbox", num(n.today), "Requests today", "gold")}${kpi("phone", num(n.to_check), "To check with the owner", n.to_check ? "alert" : "")}${kpi("check", num(n.confirmed), "Confirmed bookings", "green")}${kpi("coin", money(n.value), "Booking value")}
       ${kpi("clock", num(n.waiting), "Waiting for owner")}${kpi("coin", money(n.deposits_due), "Deposits to collect")}${kpi("x", num(n.lost), "Lost")}${kpi("inbox", num(n.all), "All requests")}</div>
-    <div class="grid cols-2" style="margin-top:16px">
+    <div class="grid cols-2 dash" style="margin-top:16px">
       <div class="card"><h2>New requests, last 7 days</h2><p class="muted small">How many customers asked each day.</p>
         <div class="week" role="img" aria-label="Requests per day, last 7 days">${d.week.map((w) => `<div title="${esc(w.date)}: ${w.count} requests"><b>${w.count}</b><i style="height:${Math.max(3, (w.count / peak) * 100)}%"></i><span>${esc(w.day)}</span></div>`).join("")}</div></div>
       <div class="card"><h2>Pipeline now</h2><p class="muted small" style="margin-bottom:12px">Requests in each step.</p>

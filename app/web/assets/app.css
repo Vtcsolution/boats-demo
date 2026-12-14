@@ -292,3 +292,24 @@ table.rows tr.clickable:hover td { background: #faf7ef; }
 @media (max-width: 860px) { .login { grid-template-columns: minmax(0, 1fr); } .login-art { display: none; } .login-card { padding: 28px 22px; } }
 @media (max-width: 900px) { .nav { top: 60px; } .toolbar input { width: 100%; order: 3; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* ---------- large screens: use the room, keep it easy to read ---------- */
+.grid > .card { margin-top: 0; }
+@media (min-width: 1500px) {
+  .main { max-width: none; padding: 26px 34px 34px; }
+  .foot { padding-left: 34px; padding-right: 34px; }
+  .guide ol { max-width: 1100px; }
+  .dash { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .reqs { grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); }
+}
+@media (min-width: 1900px) {
+  .kpis { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .kpi { flex-direction: column; align-items: flex-start; }
+}
+/* very wide monitors: everything a little bigger, so nothing looks small and lost */
+:root { --z: 1; }
+@media (min-width: 2200px) { :root { --z: 1.2; } }
+@media (min-width: 3000px) { :root { --z: 1.5; } }
+body { zoom: var(--z); }
+.login { min-height: calc(100vh / var(--z)); }
+.main { min-height: calc((100vh / var(--z)) - 110px); }
