@@ -1,0 +1,759 @@
+{
+ "source": "abudhabiboatsrental.com, read on 14 December 2026",
+ "currency": "AED",
+ "boats": [
+  {
+   "code": "Luxx 001",
+   "slug": "luxx-001",
+   "name": "Luxx Black 100ft Yacht",
+   "type": "yacht",
+   "location": "abu-dhabi",
+   "length_ft": 100,
+   "guests": 30,
+   "cabins": 3,
+   "price_text": "AED 14,500 / hour",
+   "min_text": "Minimum 4 hours",
+   "rate": {
+    "kind": "hour",
+    "per_hour": 14500,
+    "min_hours": 4
+   },
+   "about": "Luxx Black 100ft Yacht, 100 ft, sets a calm, polished tone the moment you step aboard in Abu Dhabi. Up to 30 guests spread across sun deck and shaded lounging, with room to breathe. 3 cabins give you a private place to pause between swims and sunsets. Charters begin from minimum 4 hours, with full crew looking after every detail. An unhurried day on the water, where luxury becomes personal.",
+   "notes": [],
+   "photos": [
+    "luxx-001-0.jpg",
+    "luxx-001-1.jpg",
+    "luxx-001-2.jpg",
+    "luxx-001-3.jpg"
+   ],
+   "photo_count": 9
+  },
+  {
+   "code": "Luxx 002",
+   "slug": "luxx-002",
+   "name": "Luxx White 88ft Yacht",
+   "type": "yacht",
+   "location": "abu-dhabi",
+   "length_ft": 88,
+   "guests": 35,
+   "cabins": 3,
+   "price_text": "AED7000/hour",
+   "min_text": "Minimum 4 hours",
+   "rate": {
+    "kind": "hour",
+    "per_hour": 7000,
+    "min_hours": 4
+   },
+   "about": "Luxx White 88ft Yacht, 88 ft, sets a calm, polished tone the moment you step aboard in Abu Dhabi. Up to 35 guests spread across sun deck and shaded lounging, with room to breathe. 3 cabins give you a private place to pause between swims and sunsets. Charters begin from minimum 4 hours, with full crew looking after every detail. An unhurried day on the water, where luxury becomes personal.",
+   "notes": [
+    "Security deposit, AED55,000"
+   ],
+   "photos": [
+    "luxx-002-0.jpg",
+    "luxx-002-1.jpg",
+    "luxx-002-2.jpg",
+    "luxx-002-3.jpg"
+   ],
+   "photo_count": 11
+  },
+  {
+   "code": "Luxx 003",
+   "slug": "luxx-003",
+   "name": "Luxx Grey 68s Yacht",
+   "type": "yacht",
+   "location": "abu-dhabi",
+   "length_ft": 68,
+   "guests": 16,
+   "cabins": 2,
+   "price_text": "AED1300/Hour",
+   "min_text": "Minimim 3 hours rental.",
+   "rate": {
+    "kind": "hour",
+    "per_hour": 1300,
+    "min_hours": 3
+   },
+   "about": "Luxx Grey 68s Yacht, 68 ft, sets a calm, polished tone the moment you step aboard in Abu Dhabi. Up to 16 guests spread across sun deck and shaded lounging, with room to breathe. 2 cabins give you a private place to pause between swims and sunsets. Charters begin from minimim 3 hours rental., with full crew looking after every detail. An unhurried day on the water, where luxury becomes personal.",
+   "notes": [
+    "Optional Experiences: Beach Setup – AED 1,000 Includes tables, chairs and a beach tent for a relaxing island experience.",
+    "BBQ Menu – AED 250 per person Enjoy a delicious BBQ prepared for your group."
+   ],
+   "photos": [
+    "luxx-003-0.jpg",
+    "luxx-003-1.jpg",
+    "luxx-003-2.jpg",
+    "luxx-003-3.jpg"
+   ],
+   "photo_count": 7
+  },
+  {
+   "code": "Luxx 004",
+   "slug": "luxx-004",
+   "name": "Luxx White 120ft Yacht",
+   "type": "yacht",
+   "location": "abu-dhabi",
+   "length_ft": 120,
+   "guests": 35,
+   "cabins": 4,
+   "price_text": "AED 16,000 / hour",
+   "min_text": "Minimum 6 hours",
+   "rate": {
+    "kind": "hour",
+    "per_hour": 16000,
+    "min_hours": 6
+   },
+   "about": "Luxx White 120ft Yacht, 120 ft, sets a calm, polished tone the moment you step aboard in Abu Dhabi. Up to 35 guests spread across sun deck and shaded lounging, with room to breathe. 4 cabins give you a private place to pause between swims and sunsets. Charters begin from minimum 6 hours, with full crew looking after every detail. An unhurried day on the water, where luxury becomes personal.",
+   "notes": [],
+   "photos": [
+    "luxx-004-0.jpg",
+    "luxx-004-1.jpg",
+    "luxx-004-2.jpg",
+    "luxx-004-3.jpg"
+   ],
+   "photo_count": 6
+  },
+  {
+   "code": "Luxx 005",
+   "slug": "luxx-005",
+   "name": "Luxx Grey 7s Yacht",
+   "type": "yacht",
+   "location": "abu-dhabi",
+   "length_ft": 70,
+   "guests": 30,
+   "cabins": 3,
+   "price_text": "AED 13,500 / hour",
+   "min_text": "Minimum 4 hours",
+   "rate": {
+    "kind": "hour",
+    "per_hour": 13500,
+    "min_hours": 4
+   },
+   "about": "Luxx Grey 7s Yacht, 70 ft, sets a calm, polished tone the moment you step aboard in Abu Dhabi. Up to 30 guests spread across sun deck and shaded lounging, with room to breathe. 3 cabins give you a private place to pause between swims and sunsets. Charters begin from minimum 4 hours, with full crew looking after every detail. An unhurried day on the water, where luxury becomes personal.",
+   "notes": [],
+   "photos": [
+    "luxx-005-0.jpg",
+    "luxx-005-1.jpg",
+    "luxx-005-2.jpg",
+    "luxx-005-3.jpg"
+   ],
+   "photo_count": 9
+  },
+  {
+   "code": "Luxx 006",
+   "slug": "luxx-006",
+   "name": "Luxx Carmen 140ft",
+   "type": "yacht",
+   "location": "abu-dhabi",
+   "length_ft": 140,
+   "guests": 150,
+   "cabins": 12,
+   "price_text": "Price on Request — 10h / 24h packages",
+   "min_text": "Minimum 10 hours",
+   "rate": {
+    "kind": "request",
+    "min_hours": 10
+   },
+   "about": "Luxx Carmen 140ft, 140 ft, sets a calm, polished tone the moment you step aboard in Abu Dhabi. Up to 150 guests spread across sun deck and shaded lounging, with room to breathe. 12 cabins give you a private place to pause between swims and sunsets. Charters begin from minimum 10 hours, with full crew looking after every detail. An unhurried day on the water, where luxury becomes personal.",
+   "notes": [
+    "Capacity 150 guests - 12 Overnight. Price on Request. Package for 10 hours or 24 hours."
+   ],
+   "photos": [
+    "luxx-006-0.jpg",
+    "luxx-006-1.jpg",
+    "luxx-006-2.jpg",
+    "luxx-006-3.jpg"
+   ],
+   "photo_count": 6
+  },
+  {
+   "code": "Luxx 007",
+   "slug": "luxx-007",
+   "name": "White houseboat 85",
+   "type": "houseboat",
+   "location": "abu-dhabi",
+   "length_ft": 85,
+   "guests": 80,
+   "cabins": 2,
+   "price_text": "On Request",
+   "min_text": "Minimum 4 hours",
+   "rate": {
+    "kind": "request",
+    "min_hours": 4
+   },
+   "about": "White houseboat 85, 85 ft, sets a calm, polished tone the moment you step aboard in Abu Dhabi. Up to 80 guests spread across sun deck and shaded lounging, with room to breathe. 2 cabins give you a private place to pause between swims and sunsets. Charters begin from minimum 4 hours , with full crew looking after every detail. An unhurried day on the water, where luxury becomes personal.",
+   "notes": [
+    "Minimum 4 hours rental. Large Flybridge",
+    "Deposit of AED3000 when full capacity",
+    "Security deposit, AED 25,000"
+   ],
+   "photos": [
+    "luxx-007-0.jpg",
+    "luxx-007-1.jpg",
+    "luxx-007-2.jpg",
+    "luxx-007-3.jpg"
+   ],
+   "photo_count": 16
+  },
+  {
+   "code": "Luxx 008",
+   "slug": "luxx-008",
+   "name": "Luxx Houseboat with Jacuzzi 65",
+   "type": "houseboat",
+   "location": "abu-dhabi",
+   "length_ft": 65,
+   "guests": 35,
+   "cabins": 2,
+   "price_text": "On Request",
+   "min_text": "Minimum 4 hours",
+   "rate": {
+    "kind": "request",
+    "min_hours": 4
+   },
+   "about": "Luxx Houseboat with Jacuzzi 65, 65 ft, sets a calm, polished tone the moment you step aboard in Abu Dhabi. Up to 35 guests spread across sun deck and shaded lounging, with room to breathe. 2 cabins give you a private place to pause between swims and sunsets. Charters begin from minimum 4 hours, with full crew looking after every detail. An unhurried day on the water, where luxury becomes personal.",
+   "notes": [],
+   "photos": [
+    "luxx-008-0.jpg",
+    "luxx-008-1.jpg",
+    "luxx-008-2.jpg",
+    "luxx-008-3.jpg"
+   ],
+   "photo_count": 9
+  },
+  {
+   "code": "",
+   "slug": "luxx-marine-105",
+   "name": "Luxx Marine 105",
+   "type": "yacht",
+   "location": "abu-dhabi",
+   "length_ft": 105,
+   "guests": 45,
+   "cabins": 3,
+   "price_text": "AED5500/hour",
+   "min_text": "Minimum 4 hours",
+   "rate": {
+    "kind": "hour",
+    "per_hour": 5500,
+    "min_hours": 4
+   },
+   "about": "",
+   "notes": [],
+   "photos": [
+    "luxx-marine-105-0.jpg",
+    "luxx-marine-105-1.jpg",
+    "luxx-marine-105-2.jpg",
+    "luxx-marine-105-3.jpg"
+   ],
+   "photo_count": 16
+  },
+  {
+   "code": "Luxx 010",
+   "slug": "luxx-010",
+   "name": "Luxx Houseboat San 55",
+   "type": "houseboat",
+   "location": "abu-dhabi",
+   "length_ft": 55,
+   "guests": 25,
+   "cabins": 2,
+   "price_text": "AED 1000 / hour",
+   "min_text": "Minimum 3 hours",
+   "rate": {
+    "kind": "hour",
+    "per_hour": 1000,
+    "min_hours": 3
+   },
+   "about": "Luxx Houseboat San 55, 55 ft, sets a calm, polished tone the moment you step aboard in Abu Dhabi. Up to 25 guests spread across sun deck and shaded lounging, with room to breathe. 2 cabins give you a private place to pause between swims and sunsets. Charters begin from minimum 3 hours, with full crew looking after every detail. An unhurried day on the water, where luxury becomes personal.",
+   "notes": [],
+   "photos": [
+    "luxx-010-0.jpg",
+    "luxx-010-1.jpg",
+    "luxx-010-2.jpg",
+    "luxx-010-3.jpg"
+   ],
+   "photo_count": 5
+  },
+  {
+   "code": "Luxx 011",
+   "slug": "luxx-011",
+   "name": "Luxx Houseboat San 45",
+   "type": "houseboat",
+   "location": "abu-dhabi",
+   "length_ft": 45,
+   "guests": 15,
+   "cabins": 2,
+   "price_text": "Price: AED 900 / hour ",
+   "min_text": "Minimum 3 hours",
+   "rate": {
+    "kind": "hour",
+    "per_hour": 900,
+    "min_hours": 3
+   },
+   "about": "Luxx Houseboat San 45, 45 ft, sets a calm, polished tone the moment you step aboard in Abu Dhabi. Up to 15 guests spread across sun deck and shaded lounging, with room to breathe. 2 cabins give you a private place to pause between swims and sunsets. Charters begin from minimum 3 hours, with full crew looking after every detail. An unhurried day on the water, where luxury becomes personal.",
+   "notes": [
+    "Regular price AED900/hr. Summer Offer AED600/hr. Minimum 3 hours rental."
+   ],
+   "photos": [
+    "luxx-011-0.jpg",
+    "luxx-011-1.jpg",
+    "luxx-011-2.jpg",
+    "luxx-011-3.jpg"
+   ],
+   "photo_count": 6
+  },
+  {
+   "code": "Luxx 013",
+   "slug": "luxx-013",
+   "name": "Luxx Catamaran 48",
+   "type": "catamaran",
+   "location": "abu-dhabi",
+   "length_ft": 48,
+   "guests": 20,
+   "cabins": 0,
+   "price_text": "5h package — AED 6,000(1-10 pax) | AED 8,000(10-15 pax) | AED 10,000(15-20 pax)",
+   "min_text": "5-hour package",
+   "rate": {
+    "kind": "package",
+    "hours": 5,
+    "tiers": [
+     [
+      10,
+      6000
+     ],
+     [
+      15,
+      8000
+     ],
+     [
+      20,
+      10000
+     ]
+    ]
+   },
+   "about": "Luxx Catamaran 48, 48 ft, sets a calm, polished tone the moment you step aboard in Abu Dhabi. Up to 20 guests spread across sun deck and shaded lounging, with room to breathe. Charters begin from 5-hour package, with full crew looking after every detail. An unhurried day on the water, where luxury becomes personal.",
+   "notes": [
+    "Including 1 hour jetski & Floating pool",
+    "Optional Experiences: Beach Setup – AED 1,000 Includes tables, chairs and a beach tent for a relaxing island experience.",
+    "BBQ Menu – AED 120 per person Enjoy a delicious BBQ prepared for your group."
+   ],
+   "photos": [
+    "luxx-013-0.jpg",
+    "luxx-013-1.jpg",
+    "luxx-013-2.jpg",
+    "luxx-013-3.jpg"
+   ],
+   "photo_count": 5
+  },
+  {
+   "code": "Luxx 014",
+   "slug": "luxx-014",
+   "name": "Luxx 55ft Yacht",
+   "type": "yacht",
+   "location": "abu-dhabi",
+   "length_ft": 55,
+   "guests": 15,
+   "cabins": 2,
+   "price_text": "AED 900/hour for Corniche & AED1100/hour for Islands",
+   "min_text": "Minimum 2 hours to Lulu and 4 hours to Dolphins island",
+   "rate": {
+    "kind": "area",
+    "per_hour": {
+     "corniche": 900,
+     "islands": 1100
+    },
+    "min_hours": {
+     "corniche": 2,
+     "islands": 4
+    }
+   },
+   "about": "Luxx 55ft Yacht, 55 ft, sets a calm, polished tone the moment you step aboard in Abu Dhabi. Up to 15 guests spread across sun deck and shaded lounging, with room to breathe. 2 cabins give you a private place to pause between swims and sunsets. Charters begin from minimum 2 hours to lulu and 4 hours to dolphins island, with full crew looking after every detail. An unhurried day on the water, where luxury becomes personal.",
+   "notes": [
+    "Optional Experiences: Beach Setup – AED 1,000 Includes tables, chairs and a beach tent for a relaxing island experience.",
+    "BBQ Menu – From AED 150 per person Enjoy a delicious BBQ prepared for your group."
+   ],
+   "photos": [
+    "luxx-014-0.jpg",
+    "luxx-014-1.jpg",
+    "luxx-014-2.jpg",
+    "luxx-014-3.jpg"
+   ],
+   "photo_count": 9
+  },
+  {
+   "code": "Luxx 015",
+   "slug": "luxx-015",
+   "name": "Luxx 62ft Yacht",
+   "type": "yacht",
+   "location": "abu-dhabi",
+   "length_ft": 62,
+   "guests": 20,
+   "cabins": 2,
+   "price_text": "AED 1300/hour ",
+   "min_text": "Minimum 2 & 4 hours",
+   "rate": {
+    "kind": "hour",
+    "per_hour": 1300,
+    "min_hours": 2
+   },
+   "about": "Luxx 62ft Yacht, 62 ft, sets a calm, polished tone the moment you step aboard in Abu Dhabi. Up to 20 guests spread across sun deck and shaded lounging, with room to breathe. 2 cabins give you a private place to pause between swims and sunsets. Charters begin from minimum 2 & 4 hours, with full crew looking after every detail. An unhurried day on the water, where luxury becomes personal.",
+   "notes": [
+    "Optional Experiences: Beach Setup – AED 1,000 Includes tables, chairs and a beach tent for a relaxing island experience.",
+    "BBQ Menu from AED 150 per person Enjoy a delicious BBQ prepared for your group."
+   ],
+   "photos": [
+    "luxx-015-0.jpg",
+    "luxx-015-1.jpg",
+    "luxx-015-2.jpg",
+    "luxx-015-3.jpg"
+   ],
+   "photo_count": 5
+  },
+  {
+   "code": "Luxx 016",
+   "slug": "luxx-016",
+   "name": "Luxx Majesty 55ft",
+   "type": "yacht",
+   "location": "abu-dhabi",
+   "length_ft": 55,
+   "guests": 15,
+   "cabins": 2,
+   "price_text": "AED800/hour for Corniche/Lulu and AED900/hour for Islands.",
+   "min_text": "Minimum 2 hours for Corniche and 4 hours for Dolphins & Maya Island.",
+   "rate": {
+    "kind": "area",
+    "per_hour": {
+     "corniche": 800,
+     "islands": 900
+    },
+    "min_hours": {
+     "corniche": 2,
+     "islands": 4
+    }
+   },
+   "about": "Luxx Majesty 55ft, 55 ft, sets a calm, polished tone the moment you step aboard in Abu Dhabi. Up to 15 guests spread across sun deck and shaded lounging, with room to breathe. 2 cabins give you a private place to pause between swims and sunsets. Charters begin from minimum 2 hours for corniche and 4 hours for dolphins & maya island., with full crew looking after every detail. An unhurried day on the water, where luxury becomes personal.",
+   "notes": [
+    "Optional Experiences: Beach Setup – AED 1,000 Includes tables, chairs and a beach tent for a relaxing island experience.",
+    "BBQ Menu – AED 250 per person Enjoy a delicious BBQ prepared for your group."
+   ],
+   "photos": [
+    "luxx-016-0.jpg",
+    "luxx-016-1.jpg",
+    "luxx-016-2.jpg",
+    "luxx-016-3.jpg"
+   ],
+   "photo_count": 7
+  },
+  {
+   "code": "Luxx 017",
+   "slug": "luxx-017",
+   "name": "Luxx Speed Boat",
+   "type": "speedboat",
+   "location": "abu-dhabi",
+   "length_ft": 0,
+   "guests": 8,
+   "cabins": 0,
+   "price_text": "3-hour package AED 1500",
+   "min_text": "3-hour package",
+   "rate": {
+    "kind": "package",
+    "hours": 3,
+    "tiers": [
+     [
+      8,
+      1500
+     ]
+    ]
+   },
+   "about": "Luxx Speed Boat, —, sets a calm, polished tone the moment you step aboard in Abu Dhabi. Up to 8 guests spread across sun deck and shaded lounging, with room to breathe. Charters begin from 3-hour package, with full crew looking after every detail. An unhurried day on the water, where luxury becomes personal.",
+   "notes": [
+    "3 hours package AED1250. Summer Offer AED1000. Cruise around Abu Dhabi & Island."
+   ],
+   "photos": [
+    "luxx-017-0.jpg",
+    "luxx-017-1.jpg",
+    "luxx-017-2.jpg"
+   ],
+   "photo_count": 3
+  },
+  {
+   "code": "Luxx 018",
+   "slug": "luxx-018",
+   "name": "Luxx Black Houseboat",
+   "type": "houseboat",
+   "location": "abu-dhabi",
+   "length_ft": 0,
+   "guests": 50,
+   "cabins": 2,
+   "price_text": "Price for 1 to 20 guests AED1350/hour, for 21 to 35 guests AED1850, for 36 to 55 guests AED2350",
+   "min_text": "Minimum 4 hours",
+   "rate": {
+    "kind": "guests",
+    "tiers": [
+     [
+      20,
+      1350
+     ],
+     [
+      35,
+      1850
+     ],
+     [
+      55,
+      2350
+     ]
+    ],
+    "min_hours": 4
+   },
+   "about": "Luxx Black Houseboat, —, sets a calm, polished tone the moment you step aboard in Abu Dhabi. Up to 50 guests spread across sun deck and shaded lounging, with room to breathe. 2 cabins give you a private place to pause between swims and sunsets. Charters begin from minimum 4 hours, with full crew looking after every detail. An unhurried day on the water, where luxury becomes personal.",
+   "notes": [
+    "Cruise around Abu Dhabi corniche & Lulu."
+   ],
+   "photos": [
+    "luxx-018-0.jpg",
+    "luxx-018-1.jpg",
+    "luxx-018-2.jpg",
+    "luxx-018-3.jpg"
+   ],
+   "photo_count": 7
+  },
+  {
+   "code": "Luxx 019",
+   "slug": "luxx-019",
+   "name": "Luxx Reem Island (Floating)",
+   "type": "floating platform",
+   "location": "abu-dhabi",
+   "length_ft": 0,
+   "guests": 30,
+   "cabins": 0,
+   "price_text": "6h — AED 10,000",
+   "min_text": "6-hour package",
+   "rate": {
+    "kind": "package",
+    "hours": 6,
+    "tiers": [
+     [
+      30,
+      10000
+     ]
+    ],
+    "extra_hour": 1200
+   },
+   "about": "Luxx Reem Island (Floating), —, sets a calm, polished tone the moment you step aboard in Abu Dhabi. Up to 30 guests spread across sun deck and shaded lounging, with room to breathe. Charters begin from 6-hour package, with full crew looking after every detail. An unhurried day on the water, where luxury becomes personal.",
+   "notes": [
+    "Booking Hours: 6 hours for AED10,000. Additional hours AED1200/hr."
+   ],
+   "photos": [
+    "luxx-019-0.jpg",
+    "luxx-019-1.jpg",
+    "luxx-019-2.jpg",
+    "luxx-019-3.jpg"
+   ],
+   "photo_count": 5
+  },
+  {
+   "code": "Luxx 020",
+   "slug": "luxx-020",
+   "name": "Luxx White 82",
+   "type": "yacht",
+   "location": "abu-dhabi",
+   "length_ft": 82,
+   "guests": 30,
+   "cabins": 3,
+   "price_text": "Price on Request - includes crew, DJ, chef, jet ski",
+   "min_text": "Minimum 8 hours",
+   "rate": {
+    "kind": "request",
+    "min_hours": 8
+   },
+   "about": "Luxx White 82, 82 ft, sets a calm, polished tone the moment you step aboard in Abu Dhabi. Up to 30 guests spread across sun deck and shaded lounging, with room to breathe. 3 cabins give you a private place to pause between swims and sunsets. Charters begin from minimum 8 hours, with full crew looking after every detail. An unhurried day on the water, where luxury becomes personal.",
+   "notes": [],
+   "photos": [
+    "luxx-020-0.jpg",
+    "luxx-020-1.jpg",
+    "luxx-020-2.jpg",
+    "luxx-020-3.jpg"
+   ],
+   "photo_count": 6
+  },
+  {
+   "code": "Luxx 021",
+   "slug": "luxx-021",
+   "name": "Luxx Maya Houseboat",
+   "type": "houseboat",
+   "location": "abu-dhabi",
+   "length_ft": 0,
+   "guests": 15,
+   "cabins": 0,
+   "price_text": "AED 1000 / hour",
+   "min_text": "Minimum 3 hours",
+   "rate": {
+    "kind": "hour",
+    "per_hour": 1000,
+    "min_hours": 3
+   },
+   "about": "Luxx Maya Houseboat, —, sets a calm, polished tone the moment you step aboard in Abu Dhabi. Up to 15 guests spread across sun deck and shaded lounging, with room to breathe. Charters begin from minimum 3 hours, with full crew looking after every detail. An unhurried day on the water, where luxury becomes personal.",
+   "notes": [
+    "Price AED950/hr. 3 hours minimum rental. Cruise around Yas Island."
+   ],
+   "photos": [
+    "luxx-021-0.jpg",
+    "luxx-021-1.jpg",
+    "luxx-021-2.jpg",
+    "luxx-021-3.jpg"
+   ],
+   "photo_count": 5
+  },
+  {
+   "code": "Luxx 022",
+   "slug": "luxx-022",
+   "name": "Luxx BB Houseboat",
+   "type": "houseboat",
+   "location": "abu-dhabi",
+   "length_ft": 85,
+   "guests": 50,
+   "cabins": 1,
+   "price_text": "Price per hour: Up to 20 pax AED900, up to 30 pax AED1000, up to 40 pax AED1250, up to 50 pax AED1450.",
+   "min_text": "Minimum 3 hours",
+   "rate": {
+    "kind": "guests",
+    "tiers": [
+     [
+      20,
+      900
+     ],
+     [
+      30,
+      1000
+     ],
+     [
+      40,
+      1250
+     ],
+     [
+      50,
+      1450
+     ]
+    ],
+    "min_hours": 3
+   },
+   "about": "Luxx BB Houseboat, 85, sets a calm, polished tone the moment you step aboard in Abu Dhabi. Up to 50 guests spread across sun deck and shaded lounging, with room to breathe. 1 cabin give you a private place to pause between swims and sunsets. Charters begin from minimum 3 hours, with full crew looking after every detail. An unhurried day on the water, where luxury becomes personal.",
+   "notes": [
+    "From AED650 to AED1150. Minimum 3 hours."
+   ],
+   "photos": [
+    "luxx-022-0.jpg",
+    "luxx-022-1.jpg",
+    "luxx-022-2.jpg",
+    "luxx-022-3.jpg"
+   ],
+   "photo_count": 8
+  },
+  {
+   "code": "Luxx 023",
+   "slug": "luxx-023",
+   "name": "Luxx White 66",
+   "type": "yacht",
+   "location": "abu-dhabi",
+   "length_ft": 66,
+   "guests": 25,
+   "cabins": 2,
+   "price_text": "AED 1,600 / hour",
+   "min_text": "Minimum 4 hours rental",
+   "rate": {
+    "kind": "hour",
+    "per_hour": 1600,
+    "min_hours": 4
+   },
+   "about": "Luxx White 66, 66 ft, sets a calm, polished tone the moment you step aboard in Abu Dhabi. Up to 25 guests spread across sun deck and shaded lounging, with room to breathe. 2 cabins give you a private place to pause between swims and sunsets. Charters begin from minimum 4 hours rental, with full crew looking after every detail. An unhurried day on the water, where luxury becomes personal.",
+   "notes": [
+    "Including water slide & trampoline",
+    "Optional Experiences: Beach Setup – AED 1,000 Includes tables, chairs and a beach tent for a relaxing island experience.",
+    "BBQ Menu – AED 250 per person Enjoy a delicious BBQ prepared for your group."
+   ],
+   "photos": [
+    "luxx-023-0.jpg",
+    "luxx-023-1.jpg",
+    "luxx-023-2.jpg",
+    "luxx-023-3.jpg"
+   ],
+   "photo_count": 7
+  },
+  {
+   "code": "Luxx 024",
+   "slug": "luxx-024",
+   "name": "Luxx 45ft Yacht",
+   "type": "yacht",
+   "location": "abu-dhabi",
+   "length_ft": 45,
+   "guests": 12,
+   "cabins": 2,
+   "price_text": "AED 600 / hour",
+   "min_text": "Minimum 2 hours",
+   "rate": {
+    "kind": "hour",
+    "per_hour": 600,
+    "min_hours": 2
+   },
+   "about": "Luxx 45ft Yacht, 45 ft, sets a calm, polished tone the moment you step aboard in Abu Dhabi. Up to 12 guests spread across sun deck and shaded lounging, with room to breathe. 2 cabins give you a private place to pause between swims and sunsets. Charters begin from minimum 2 hours, with full crew looking after every detail. An unhurried day on the water, where luxury becomes personal.",
+   "notes": [
+    "Capacity 15, 2 cabins. Price AED600/hr. Minimum 2 hours rental."
+   ],
+   "photos": [
+    "luxx-024-0.jpg",
+    "luxx-024-1.jpg",
+    "luxx-024-2.jpg",
+    "luxx-024-3.jpg"
+   ],
+   "photo_count": 5
+  },
+  {
+   "code": "Luxx 025",
+   "slug": "luxx-025",
+   "name": "Luxx Blue",
+   "type": "boat",
+   "location": "abu-dhabi",
+   "length_ft": 0,
+   "guests": 10,
+   "cabins": 0,
+   "price_text": "AED 550 / hour",
+   "min_text": "Minimum 2 hours",
+   "rate": {
+    "kind": "hour",
+    "per_hour": 550,
+    "min_hours": 2
+   },
+   "about": "Luxx Blue, —, sets a calm, polished tone the moment you step aboard in Abu Dhabi. Up to 10 guests spread across sun deck and shaded lounging, with room to breathe. Charters begin from minimum 2 hours, with full crew looking after every detail. An unhurried day on the water, where luxury becomes personal.",
+   "notes": [
+    "Optional Experiences: Beach Setup – AED 1,000 Includes tables, chairs and a beach tent for a relaxing island experience.",
+    "BBQ Menu – From AED 150 per person Enjoy a delicious BBQ prepared for your group."
+   ],
+   "photos": [
+    "luxx-025-0.jpg",
+    "luxx-025-1.jpg",
+    "luxx-025-2.jpg",
+    "luxx-025-3.jpg"
+   ],
+   "photo_count": 5
+  },
+  {
+   "code": "Luxx 027",
+   "slug": "luxx-027",
+   "name": "Traditional Dhow 85",
+   "type": "dhow",
+   "location": "abu-dhabi",
+   "length_ft": 0,
+   "guests": 85,
+   "cabins": 0,
+   "price_text": "From AED 1200 to AED2500/hour",
+   "min_text": "",
+   "rate": {
+    "kind": "range",
+    "low": 1200,
+    "high": 2500
+   },
+   "about": "Traditional Dhow 85, sets a calm, polished tone the moment you step aboard in Abu Dhabi. Up to 85 guests spread across sun deck and shaded lounging, with room to breathe. Full crew look after every detail. An unhurried day on the water, where luxury becomes personal.",
+   "notes": [],
+   "photos": [
+    "luxx-027-0.jpg"
+   ],
+   "photo_count": 1
+  }
+ ]
+}

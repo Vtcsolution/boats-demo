@@ -1,0 +1,15 @@
+[Unit]
+Description=Abu Dhabi Boats Rental demo
+After=network.target postgresql.service
+
+[Service]
+WorkingDirectory=/var/www/boats-demo
+ExecStart=/var/www/boats-demo/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8450 --proxy-headers
+Restart=always
+RestartSec=3
+User=www-data
+Group=www-data
+LimitCORE=0
+
+[Install]
+WantedBy=multi-user.target
