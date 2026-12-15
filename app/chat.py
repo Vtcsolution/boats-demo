@@ -17,7 +17,7 @@ from .models import Message, Req, utcnow
 from .tools import CHECK, Ctx, definitions, run
 
 log = logging.getLogger("chat")
-HISTORY = 30
+HISTORY = 14
 MAX_STEPS = 6
 MAX_TEXT = 800
 ARABIC = re.compile(r"[؀-ۿ]")
@@ -83,7 +83,7 @@ def think(db: Session, req: Req, ctx: Ctx, model=None, seen: list | None = None)
     model = model or ai.client()
     words = ""
     for _ in range(MAX_STEPS):
-        r = model.messages.create(model=settings().chat_model, max_tokens=900, system=system, tools=_tools(), messages=messages)
+        r = model.messages.create(model=settings().chat_model, max_tokens=500, system=system, tools=_tools(), messages=messages)
         content, calls = [], []
         for block in r.content:
             if block.type == "text":
